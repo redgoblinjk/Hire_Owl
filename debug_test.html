@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Debug Test</title>
+</head>
+<body>
+    <h1>Debug Test</h1>
+    <div id="test-results"></div>
+    
+    <script>
+        // Test the resume analysis functions
+        function testResumeAnalysis() {
+            const testData = {
+                raw_text: "John Doe\nSoftware Engineer\njohn.doe@email.com\n(555) 123-4567\n\nPROFESSIONAL SUMMARY\nExperienced software engineer with 5+ years of experience in full-stack development. Skilled in Python, JavaScript, React, and Node.js. Strong background in building scalable web applications and leading development teams.\n\nEXPERIENCE\nSenior Software Engineer | Tech Company | 2020-2023\n- Led development of microservices architecture\n- Improved system performance by 40%\n- Mentored junior developers\n\nSoftware Engineer | Startup Inc | 2018-2020\n- Developed React-based frontend applications\n- Implemented CI/CD pipelines\n- Collaborated with cross-functional teams\n\nEDUCATION\nBachelor of Science in Computer Science\nUniversity of Technology | 2018\n\nSKILLS\n- Programming: Python, JavaScript, Java, C++\n- Frameworks: React, Node.js, Django, Flask\n- Tools: Git, Docker, AWS, Jenkins\n- Databases: PostgreSQL, MongoDB, Redis"
+            };
+            
+            try {
+                console.log('Testing resume analysis...');
+                
+                // Test extractResumeSections
+                const sections = extractResumeSections(testData.raw_text);
+                console.log('Sections extracted:', sections);
+                
+                // Test renderLocalAISummary
+                const summary = renderLocalAISummary(sections, testData);
+                console.log('Summary generated:', summary.length, 'characters');
+                
+                document.getElementById('test-results').innerHTML = `
+                    <h2>Test Results</h2>
+                    <p>Sections: ${Object.keys(sections).length}</p>
+                    <p>Summary length: ${summary.length}</p>
+                    <div style="border: 1px solid #ccc; padding: 10px; margin: 10px 0;">
+                        ${summary}
+                    </div>
+                `;
+                
+            } catch (error) {
+                console.error('Test error:', error);
+                document.getElementById('test-results').innerHTML = `
+                    <h2>Test Error</h2>
+                    <p style="color: red;">${error.message}</p>
+                    <pre>${error.stack}</pre>
+                `;
+            }
+        }
+        
+        // Load the main script and run test
+        const script = document.createElement('script');
+        script.src = '/static/script.js?v=15';
+        script.onload = testResumeAnalysis;
+        script.onerror = () => {
+            document.getElementById('test-results').innerHTML = '<p style="color: red;">Failed to load script</p>';
+        };
+        document.head.appendChild(script);
+    </script>
+</body>
+</html>

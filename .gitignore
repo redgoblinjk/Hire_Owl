@@ -1,0 +1,36 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+ENV/
+.venv
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Large binary files
+*.dmg
+*.tar.gz
+*.pdf
+*.png
+
+# Test files (optional - uncomment if you don't want to track these)
+# test_*.py
+# test_*.html
+# test_*.txt
+# test_*.pdf
+
+# Logs
+*.log

@@ -1,0 +1,12 @@
+IMPORTANT: MAIN FRONTEND FILE
+
+The main frontend application file is:
+✅ frontend/index.html
+
+NOT:
+❌ frontend/simple.html
+
+This file is served by the backend at the root route (/).
+Always use frontend/index.html for frontend changes unless specifically told otherwise.
+
+To verify: Run `python3 check_main_file.py`
