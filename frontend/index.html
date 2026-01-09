@@ -21,8 +21,8 @@
         }
 
         body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+            background: #f3f2ef;
             min-height: 100vh;
             color: #333;
         }
@@ -1074,10 +1074,10 @@
             font-weight: 600;
         }
 
-        /* Login Page Styles */
+        /* Login Page Styles - LinkedIn Style */
         .login-page {
             min-height: 100vh;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background: #f3f2ef;
             display: flex !important;
             align-items: center;
             justify-content: center;
@@ -1094,11 +1094,10 @@
         }
 
         .login-container {
-            background: rgba(255, 255, 255, 0.95);
-            backdrop-filter: blur(10px);
-            border-radius: 20px;
+            background: white;
+            border-radius: 8px;
             padding: 40px;
-            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+            box-shadow: 0 0 0 1px rgba(0,0,0,0.08), 0 2px 4px rgba(0,0,0,0.1);
             max-width: 400px;
             width: 100%;
             text-align: center;
@@ -1111,8 +1110,8 @@
         .login-header .logo {
             width: 60px;
             height: 60px;
-            background: linear-gradient(45deg, #6f42c1, #e83e8c);
-            border-radius: 15px;
+            background: #0a66c2;
+            border-radius: 8px;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -1123,26 +1122,56 @@
 
         .login-header .brand-name {
             font-size: 28px;
-            font-weight: bold;
-            color: #6f42c1;
+            font-weight: 600;
+            color: #000000;
             margin-bottom: 5px;
         }
 
         .login-header .tagline {
             font-size: 14px;
-            color: #6c757d;
+            color: #666666;
+        }
+
+        .auth-toggle {
+            display: flex;
+            gap: 0;
+            margin-bottom: 30px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .auth-toggle-btn {
+            flex: 1;
+            background: none;
+            border: none;
+            padding: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            color: #666666;
+            cursor: pointer;
+            border-bottom: 2px solid transparent;
+            transition: all 0.2s;
+        }
+
+        .auth-toggle-btn.active {
+            color: #0a66c2;
+            border-bottom-color: #0a66c2;
+        }
+
+        .auth-toggle-btn:hover {
+            color: #0a66c2;
         }
 
         .login-form h2 {
-            color: #495057;
+            color: #000000;
             margin-bottom: 10px;
             font-size: 24px;
+            font-weight: 400;
         }
 
         .login-form p {
-            color: #6c757d;
+            color: #666666;
             margin-bottom: 30px;
-            font-size: 16px;
+            font-size: 14px;
         }
 
         .form-group {
@@ -1153,7 +1182,7 @@
         .form-group label {
             display: block;
             margin-bottom: 8px;
-            color: #495057;
+            color: #000000;
             font-weight: 600;
             font-size: 14px;
         }
@@ -1161,36 +1190,48 @@
         .form-group input {
             width: 100%;
             padding: 12px 16px;
-            border: 2px solid #e9ecef;
-            border-radius: 8px;
+            border: 1px solid #d0d0d0;
+            border-radius: 4px;
             font-size: 16px;
-            transition: all 0.3s;
+            transition: all 0.2s;
             box-sizing: border-box;
+            background: white;
         }
 
         .form-group input:focus {
             outline: none;
-            border-color: #6f42c1;
-            box-shadow: 0 0 0 3px rgba(111, 66, 193, 0.1);
+            border-color: #0a66c2;
+            box-shadow: 0 0 0 1px #0a66c2;
         }
 
         .login-btn {
             width: 100%;
-            background: linear-gradient(45deg, #6f42c1, #e83e8c);
+            background: #0a66c2;
             color: white;
             border: none;
             padding: 14px 24px;
-            border-radius: 8px;
+            border-radius: 24px;
             font-size: 16px;
             font-weight: 600;
             cursor: pointer;
-            transition: all 0.3s;
-            box-shadow: 0 4px 15px rgba(111, 66, 193, 0.3);
+            transition: all 0.2s;
+            margin-top: 10px;
         }
 
         .login-btn:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 6px 20px rgba(111, 66, 193, 0.4);
+            background: #004182;
+        }
+
+        .signup-form {
+            display: none;
+        }
+
+        .signup-form.show {
+            display: block;
+        }
+
+        .login-form.hide {
+            display: none;
         }
 
         /* Job Posting Form Styles */
@@ -1849,8 +1890,16 @@
                 <div class="brand-name">HIRE OWL</div>
                 <div class="tagline">The Owl Never Rests, So You Can</div>
             </div>
-            <div class="login-form">
-                <h2>Welcome Back</h2>
+            
+            <!-- Auth Toggle -->
+            <div class="auth-toggle">
+                <button class="auth-toggle-btn active" onclick="switchAuthMode('login')">Sign in</button>
+                <button class="auth-toggle-btn" onclick="switchAuthMode('signup')">Sign up</button>
+            </div>
+
+            <!-- Login Form -->
+            <div class="login-form" id="loginFormContainer">
+                <h2>Welcome back</h2>
                 <p>Sign in to access your hiring dashboard</p>
                 <form id="loginForm">
                     <div class="form-group">
@@ -1858,14 +1907,39 @@
                         <input type="text" id="loginCompanyName" name="companyName" required>
                     </div>
                     <div class="form-group">
-                        <label for="email">Gmail</label>
+                        <label for="email">Email</label>
                         <input type="email" id="email" name="email" required>
                     </div>
                     <div class="form-group">
                         <label for="password">Password</label>
                         <input type="password" id="password" name="password" required>
                     </div>
-                    <button type="button" class="login-btn" onclick="document.getElementById('loginPage').classList.add('hidden'); document.getElementById('mainApp').style.display='block';" style="cursor: pointer;">Login</button>
+                    <button type="button" class="login-btn" onclick="document.getElementById('loginPage').classList.add('hidden'); document.getElementById('mainApp').style.display='block';" style="cursor: pointer;">Sign in</button>
+                </form>
+            </div>
+
+            <!-- Sign Up Form -->
+            <div class="signup-form" id="signupFormContainer">
+                <h2>Join now</h2>
+                <p>Create your account to get started</p>
+                <form id="signupForm">
+                    <div class="form-group">
+                        <label for="signupCompanyName">Company Name</label>
+                        <input type="text" id="signupCompanyName" name="companyName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="signupEmail">Email</label>
+                        <input type="email" id="signupEmail" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="signupPassword">Password</label>
+                        <input type="password" id="signupPassword" name="password" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="confirmPassword">Confirm Password</label>
+                        <input type="password" id="confirmPassword" name="confirmPassword" required>
+                    </div>
+                    <button type="button" class="login-btn" onclick="handleSignup();" style="cursor: pointer;">Sign up</button>
                 </form>
             </div>
         </div>
@@ -2405,6 +2479,26 @@ Requirements:
     </div>
 
     <script>
+        // Auth toggle functionality
+        function switchAuthMode(mode) {
+            const loginBtn = document.querySelector('.auth-toggle-btn:first-child');
+            const signupBtn = document.querySelector('.auth-toggle-btn:last-child');
+            const loginForm = document.getElementById('loginFormContainer');
+            const signupForm = document.getElementById('signupFormContainer');
+            
+            if (mode === 'login') {
+                loginBtn.classList.add('active');
+                signupBtn.classList.remove('active');
+                loginForm.classList.remove('hide');
+                signupForm.classList.remove('show');
+            } else {
+                signupBtn.classList.add('active');
+                loginBtn.classList.remove('active');
+                signupForm.classList.add('show');
+                loginForm.classList.add('hide');
+            }
+        }
+
         // Login functionality
         function showMainApp() {
             console.log('showMainApp called');
@@ -2434,6 +2528,38 @@ Requirements:
             } else {
                 alert('Please fill in all fields');
             }
+        }
+
+        function handleSignup() {
+            const companyName = document.getElementById('signupCompanyName').value;
+            const email = document.getElementById('signupEmail').value;
+            const password = document.getElementById('signupPassword').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+            
+            // Validation
+            if (!companyName || !email || !password || !confirmPassword) {
+                alert('Please fill in all fields');
+                return;
+            }
+            
+            if (password !== confirmPassword) {
+                alert('Passwords do not match');
+                return;
+            }
+            
+            if (password.length < 6) {
+                alert('Password must be at least 6 characters long');
+                return;
+            }
+            
+            // Store signup info (in a real app, this would be sent to a server)
+            localStorage.setItem('isLoggedIn', 'true');
+            localStorage.setItem('companyName', companyName);
+            localStorage.setItem('email', email);
+            
+            // Hide login page and show main app
+            document.getElementById('loginPage').style.display = 'none';
+            document.getElementById('mainApp').style.display = 'block';
         }
 
         document.addEventListener('DOMContentLoaded', function() {
